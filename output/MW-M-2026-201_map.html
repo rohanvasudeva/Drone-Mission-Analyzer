@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>MW-M-2026-201</title>
+<style>
+  html, body { height: 100%; margin: 0; overflow: hidden; }
+  body {
+    height: 100vh; display: flex; flex-direction: column; box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif; color: #1c1c1c; background: #f4f1ea;
+  }
+  header { flex: 0 0 auto; padding: 10px 16px 6px; }
+  h1 { margin: 0; font-size: 18px; font-weight: 650; }
+  header p { margin: 2px 0 0; font-size: 13px; color: #444; }
+  .layout { flex: 1 1 auto; min-height: 0; display: flex; gap: 12px; padding: 0 12px 12px; }
+  .mapwrap { flex: 1 1 auto; min-width: 0; min-height: 0; background: #fbfaf7; border: 1px solid #d9d3c7; }
+  svg { width: 100%; height: 100%; display: block; }
+  aside { flex: 0 0 228px; min-height: 0; overflow: hidden; font-size: 13px; }
+  aside h2 { margin: 4px 0 6px; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: #666; font-weight: 650; }
+  ul { list-style: none; margin: 0 0 10px; padding: 0; }
+  .key li, .notes li { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 5px; line-height: 1.25; }
+  .notes li::before { content: ""; width: 5px; height: 5px; margin-top: 6px; border-radius: 50%; background: #1c1c1c; flex: 0 0 5px; }
+  .swatch { width: 14px; height: 10px; margin-top: 3px; flex: 0 0 14px; box-sizing: border-box; }
+  .swatch.path { background: #1d4e89; }
+  .swatch.fence-out { background: #e67e22; }
+  .swatch.alt { background: #7d3c98; }
+  .swatch.nofly-in { background: #c0392b; }
+  .swatch.area { background: #e5f0dc; border: 1px solid #2f6f3e; }
+  .swatch.zone { background: rgba(192, 57, 43, 0.2); border: 2px solid #c0392b; border-radius: 50%; }
+  .swatch.home { background: #1c1c1c; }
+  .swatch.hit { background: #1e8449; border-radius: 50%; }
+  .swatch.miss { background: #fff; border: 2px solid #c0392b; border-radius: 50%; }
+  .swatch.unknown { background: #f4f1ea; border: 1.5px solid #555; border-radius: 50%; }
+  .fence { fill: #e5f0dc; stroke: #2f6f3e; stroke-width: 2; }
+  .nofly { fill: rgba(192, 57, 43, 0.13); stroke: #c0392b; stroke-width: 2; }
+  .path { fill: none; stroke: #1d4e89; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .path-fence { fill: none; stroke: #e67e22; stroke-width: 3.5; }
+  .path-alt { fill: none; stroke: #7d3c98; stroke-width: 3.5; }
+  .path-nofly { fill: none; stroke: #c0392b; stroke-width: 3.5; }
+  .home { fill: #1c1c1c; }
+  .wp-hit { fill: #1e8449; stroke: #145a32; stroke-width: 1; }
+  .wp-miss { fill: #fdfefe; stroke: #c0392b; stroke-width: 2.5; }
+  .wp-unknown { fill: #f4f1ea; stroke: #555; stroke-width: 1.5; }
+  .label { font-size: 12px; font-family: "Segoe UI", sans-serif; fill: #1c1c1c; }
+  .scale { stroke: #1c1c1c; stroke-width: 2; }
+  .north { fill: #1c1c1c; }
+</style>
+</head>
+<body>
+<header><h1>MW-M-2026-201</h1><p>Drone MW-V02 · 2026-12-16 · Cruise 90 m</p></header><div class='layout'><div class='mapwrap'><svg viewBox="0 0 960 720" role="img" aria-label="MW-M-2026-201"><polygon points="93.0,627.0 93.0,93.0 402.2,93.0 655.1,261.6 486.5,627.0" class="fence"/><circle cx="261.6" cy="402.1" r="50.7" class="nofly"/><text x="269.6" y="345.5" class="label">School yard</text><polyline points="149.2,570.8 149.2,570.8 149.2,570.8 149.2,570.8 149.2,570.8 149.2,570.8 149.2,570.8 149.2,570.8 149.2,570.8 149.2,570.8 149.2,570.8 149.2,570.8 149.2,567.4 149.2,564.0 149.2,560.7 149.2,557.3 149.2,553.9 149.2,550.6 149.2,547.2 149.2,543.8 149.2,540.4 149.2,537.1 149.2,533.7 149.2,530.3 149.2,527.0 149.2,523.6 149.2,520.2 149.2,516.8 149.2,513.4 149.2,510.1 149.2,506.7 149.2,503.3 149.2,500.0 149.2,496.6 149.2,493.2 149.2,489.9 149.2,486.5 149.2,483.1 149.2,479.7 149.2,476.4 149.2,473.0 149.2,469.6 149.2,466.2 149.2,462.8 149.2,459.5 149.2,456.1 149.2,452.7 149.2,449.4 149.2,446.0 149.2,442.6 149.2,439.3 149.2,435.9 149.2,432.5 149.2,429.2 149.2,425.8 149.2,422.4 149.2,419.0 149.2,415.6 149.2,412.3 149.2,408.9 149.2,405.5 149.2,402.1 149.2,398.8 149.2,395.4 149.2,392.0 149.2,388.7 149.2,385.3 149.2,381.9 149.2,378.6 149.2,375.2 149.2,371.8 149.2,368.4 149.2,365.0 149.2,361.7 149.2,358.3 149.2,354.9 149.2,351.6 149.2,348.2 149.2,344.8 149.2,341.4 149.2,338.1 149.2,334.7 149.2,331.3 149.2,328.0 149.2,324.6 149.2,321.2 149.2,317.8 151.9,315.9 154.7,313.9 157.4,312.0 160.1,310.0 162.9,308.1 165.6,306.1 168.3,304.2 171.1,302.2 173.8,300.3 176.5,298.3 179.3,296.4 182.0,294.4 184.7,292.4 187.4,290.5 190.2,288.5 192.9,286.6 195.7,284.7 198.4,282.7 201.1,280.7 203.8,278.8 206.6,276.8 209.3,274.9 212.0,272.9 214.8,271.0 217.5,269.0 220.3,267.1 223.0,265.1 225.7,263.2 228.4,261.2 231.2,259.3 233.9,257.3 236.6,255.4 239.4,253.4 242.1,251.5 244.9,249.5 247.6,247.5 250.3,245.6 253.0,243.7 255.8,241.7 258.5,239.8 261.2,237.8 264.0,235.8 266.7,233.9 269.4,231.9 272.2,230.0 274.9,228.1 277.6,226.1 280.4,224.1 283.1,222.2 285.8,220.2 288.6,218.3 291.3,216.3 294.0,214.4 296.8,212.4 299.5,210.5 302.2,208.5 305.0,206.6 307.7,204.6 310.4,202.7 313.1,200.7 315.9,198.8 318.6,196.8 321.4,194.9 324.1,192.9 326.8,190.9 329.6,189.0 332.3,187.1 335.0,185.1 337.7,183.2 340.5,181.2 343.2,179.2 346.0,177.3 347.6,180.2 349.3,183.2 351.0,186.1 352.7,189.0 354.3,192.0 356.0,194.9 357.7,197.9 359.4,200.8 361.1,203.7 362.7,206.6 364.4,209.6 366.1,212.5 367.8,215.5 369.4,218.4 371.1,221.3 372.8,224.3 374.5,227.2 376.2,230.1 377.8,233.1 379.5,236.0 381.2,239.0 382.9,241.9 384.5,244.8 386.2,247.8 387.9,250.7 389.6,253.6 391.3,256.6 392.9,259.5 394.6,262.4 396.3,265.4 398.0,268.3 399.7,271.3 401.3,274.2 403.0,277.1 404.7,280.1 406.4,283.0 408.0,285.9 409.7,288.9 411.4,291.8 413.1,294.8 414.8,297.7 416.4,300.6 418.1,303.6 419.8,306.5 421.5,309.4 423.1,312.4 424.8,315.3 426.5,318.3 428.2,321.2 429.9,324.1 431.5,327.1 433.2,330.0 434.9,332.9 436.6,335.9 438.2,338.8 439.9,341.7 441.6,344.7 443.3,347.6 445.0,350.6 446.6,353.5 448.3,356.4 451.7,362.3 453.3,365.2 455.0,368.2 456.7,371.1 458.4,374.0 457.1,377.2 455.9,380.3 454.6,383.4 453.4,386.5 452.1,389.7 450.9,392.8 449.6,395.9 448.4,399.0 447.1,402.1 445.9,405.3 444.6,408.4 443.4,411.5 442.2,414.6 440.9,417.8 439.7,420.9 438.4,424.0 437.1,427.1 435.9,430.2 434.6,433.4 433.4,436.5 432.2,439.6 430.9,442.8 429.7,445.9 428.4,449.0 427.1,452.1 425.9,455.2 424.6,458.4 423.4,461.5 422.2,464.6 420.9,467.7 419.7,470.9 418.4,474.0 417.2,477.1 415.9,480.2 414.6,483.3 413.4,486.5 412.2,489.6 410.9,492.7 409.7,495.9 408.4,499.0 407.2,502.1 405.9,505.2 404.7,508.3 403.4,511.5 402.2,514.6 398.9,515.3 395.6,516.0 392.3,516.8 389.0,517.5 385.7,518.2 382.5,519.0 379.2,519.7 375.9,520.4 372.6,521.1 369.3,521.9 366.0,522.6 362.8,523.3 359.5,524.1 356.2,524.8 352.9,525.5 349.6,526.3 346.3,527.0 343.0,527.7 339.7,528.5 336.5,529.2 333.2,529.9 329.9,530.7 326.6,531.4 323.3,532.1 320.0,532.8 316.7,533.6 313.5,534.3 310.2,535.0 306.9,535.8 303.6,536.5 300.3,537.2 297.0,537.9 293.7,538.7 290.5,539.4 287.2,540.1 283.9,540.9 280.6,541.6 277.3,542.3 274.0,543.0 270.8,543.8 267.5,544.5 264.2,545.2 260.9,546.0 257.6,546.7 254.3,547.4 251.1,548.2 247.8,548.9 244.5,549.6 241.2,550.4 237.9,551.1 234.6,551.8 231.3,552.6 228.1,553.3 224.8,554.0 221.5,554.7 218.2,555.5 214.9,556.2 211.6,556.9 208.3,557.7 205.0,558.4 201.8,559.1 198.5,559.8 195.2,560.6 191.9,561.3 188.6,562.0 185.3,562.8 182.0,563.5 178.8,564.2 175.5,564.9 172.2,565.7 168.9,566.4 165.6,567.1 162.3,567.9 159.0,568.6 155.8,569.3 152.5,570.1 149.2,570.8" class="path"/><rect x="143.2" y="564.8" width="12" height="12" class="home"/><text x="159.2" y="562.8" class="label">Home</text><circle cx="149.2" cy="317.8" r="6" class="wp-hit"/><text x="158.2" y="309.8" class="label">WP1</text><circle cx="346.0" cy="177.3" r="6" class="wp-hit"/><text x="355.0" y="169.3" class="label">WP2</text><circle cx="570.8" cy="317.8" r="6" class="wp-miss"/><text x="579.8" y="309.8" class="label">WP3</text><circle cx="402.2" cy="514.6" r="6" class="wp-hit"/><text x="411.2" y="506.6" class="label">WP4</text><line x1="48.0" y1="692.0" x2="188.7" y2="692.0" class="scale"/><text x="48.0" y="686.0" class="label">500 m</text><line x1="924.0" y1="78" x2="924.0" y2="36" class="scale"/><polygon points="924.0,28 918.0,44 930.0,44" class="north"/><text x="918.0" y="24" class="label">N</text></svg></div><aside><h2>Colours</h2><ul class='key'><li><span class='swatch path'></span><span>Path flown</span></li><li><span class='swatch area'></span><span>Allowed area</span></li><li><span class='swatch zone'></span><span>School yard</span></li><li><span class='swatch home'></span><span>Home</span></li><li><span class='swatch hit'></span><span>Waypoint reached</span></li><li><span class='swatch miss'></span><span>Waypoint missed</span></li></ul><h2>This flight</h2><ul class='notes'><li>Takeoff to landing 07:30:12–07:35:47 UTC.</li><li>Not completed successfully and safely.</li><li>Missed WP3.</li><li>Stayed inside the allowed area.</li><li>Stayed out of School yard.</li><li>Within the 110 m altitude limit.</li><li>Within the 16 m/s speed limit.</li><li>Battery stayed above the return-home level.</li></ul></aside></div>
+</body>
+</html>

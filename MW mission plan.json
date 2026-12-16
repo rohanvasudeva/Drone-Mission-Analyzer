@@ -1,0 +1,93 @@
+{
+  "mission_id": "MW-M-2026-118",
+  "drone_id": "MW-V01",
+  "date": "2026-12-10",
+  "home": {
+    "lat": 6.5244,
+    "lon": 3.3792
+  },
+  "planned_altitude_m": 100,
+  "rules": {
+    "max_altitude_m": 120,
+    "max_speed_mps": 20,
+    "waypoint_radius_m": 25,
+    "return_home_battery_pct": 25
+  },
+  "waypoints": [
+    {
+      "id": "WP1",
+      "order": 1,
+      "lat": 6.537875,
+      "lon": 3.3792
+    },
+    {
+      "id": "WP2",
+      "order": 2,
+      "lat": 6.551349,
+      "lon": 3.397283
+    },
+    {
+      "id": "WP3",
+      "order": 3,
+      "lat": 6.551349,
+      "lon": 3.419888
+    },
+    {
+      "id": "WP4",
+      "order": 4,
+      "lat": 6.533383,
+      "lon": 3.428929
+    },
+    {
+      "id": "WP5",
+      "order": 5,
+      "lat": 6.519908,
+      "lon": 3.410846
+    },
+    {
+      "id": "WP6",
+      "order": 6,
+      "lat": 6.517214,
+      "lon": 3.388242
+    }
+  ],
+  "geofence": {
+    "description": "The drone must stay inside this area for the whole flight",
+    "points": [
+      {
+        "lat": 6.51362,
+        "lon": 3.374679
+      },
+      {
+        "lat": 6.54057,
+        "lon": 3.374679
+      },
+      {
+        "lat": 6.554314,
+        "lon": 3.395475
+      },
+      {
+        "lat": 6.554314,
+        "lon": 3.4226
+      },
+      {
+        "lat": 6.533383,
+        "lon": 3.43345
+      },
+      {
+        "lat": 6.51362,
+        "lon": 3.415367
+      }
+    ]
+  },
+  "no_fly_zones": [
+    {
+      "name": "Hospital helipad",
+      "center": {
+        "lat": 6.529219,
+        "lon": 3.416948
+      },
+      "radius_m": 300
+    }
+  ]
+}

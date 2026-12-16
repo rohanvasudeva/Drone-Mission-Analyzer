@@ -1,0 +1,77 @@
+{
+  "mission_id": "MW-M-2026-201",
+  "drone_id": "MW-V02",
+  "date": "2026-12-16",
+  "home": {
+    "lat": 18.5204,
+    "lon": 73.8567
+  },
+  "planned_altitude_m": 90,
+  "rules": {
+    "max_altitude_m": 110,
+    "max_speed_mps": 16,
+    "waypoint_radius_m": 30,
+    "return_home_battery_pct": 30
+  },
+  "waypoints": [
+    {
+      "id": "WP1",
+      "order": 1,
+      "lat": 18.528485,
+      "lon": 73.8567
+    },
+    {
+      "id": "WP2",
+      "order": 2,
+      "lat": 18.532976,
+      "lon": 73.863332
+    },
+    {
+      "id": "WP3",
+      "order": 3,
+      "lat": 18.528485,
+      "lon": 73.870911
+    },
+    {
+      "id": "WP4",
+      "order": 4,
+      "lat": 18.522197,
+      "lon": 73.865226
+    }
+  ],
+  "geofence": {
+    "description": "Stay inside this box for the whole flight",
+    "points": [
+      {
+        "lat": 18.518603,
+        "lon": 73.854805
+      },
+      {
+        "lat": 18.535671,
+        "lon": 73.854805
+      },
+      {
+        "lat": 18.535671,
+        "lon": 73.865226
+      },
+      {
+        "lat": 18.530281,
+        "lon": 73.873753
+      },
+      {
+        "lat": 18.518603,
+        "lon": 73.868069
+      }
+    ]
+  },
+  "no_fly_zones": [
+    {
+      "name": "School yard",
+      "center": {
+        "lat": 18.52579,
+        "lon": 73.86049
+      },
+      "radius_m": 180
+    }
+  ]
+}

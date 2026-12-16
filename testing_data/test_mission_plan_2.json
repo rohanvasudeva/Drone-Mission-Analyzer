@@ -1,0 +1,67 @@
+{
+  "mission_id": "MW-M-2026-244",
+  "drone_id": "MW-V07",
+  "date": "2026-12-18",
+  "home": {
+    "lat": 13.0827,
+    "lon": 80.2707
+  },
+  "planned_altitude_m": 60,
+  "rules": {
+    "max_altitude_m": 80,
+    "max_speed_mps": 14,
+    "waypoint_radius_m": 20,
+    "return_home_battery_pct": 20
+  },
+  "waypoints": [
+    {
+      "id": "WP1",
+      "order": 1,
+      "lat": 13.084497,
+      "lon": 80.278078
+    },
+    {
+      "id": "WP2",
+      "order": 2,
+      "lat": 13.092581,
+      "lon": 80.278078
+    },
+    {
+      "id": "WP3",
+      "order": 3,
+      "lat": 13.088988,
+      "lon": 80.268856
+    }
+  ],
+  "geofence": {
+    "description": "Stay inside this area for the whole flight",
+    "points": [
+      {
+        "lat": 13.080454,
+        "lon": 80.266089
+      },
+      {
+        "lat": 13.080454,
+        "lon": 80.280845
+      },
+      {
+        "lat": 13.095276,
+        "lon": 80.280845
+      },
+      {
+        "lat": 13.095276,
+        "lon": 80.266089
+      }
+    ]
+  },
+  "no_fly_zones": [
+    {
+      "name": "Stadium",
+      "center": {
+        "lat": 13.090785,
+        "lon": 80.272544
+      },
+      "radius_m": 250
+    }
+  ]
+}

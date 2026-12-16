@@ -1,0 +1,101 @@
+DRONE MISSION REPORT
+
+Mission: MW-M-2026-118
+Drone in the plan: MW-V01
+Plan date: 2026-12-10
+Flight log: MW_flight_log_assignment.csv
+Mission plan: MW mission plan.json
+
+1. Problems found in the data
+
+1. [Removed] line 734, altitude
+   Altitude is 'ERR', not a number. The altitude was ignored. The position was kept if it is valid.
+2. [Fixed] line 564, 09:09:20 UTC
+   The timestamp cell is blank. The previous and next clocks are one second either side (09:09:19 and 09:09:21 UTC), so this row was timed as 09:09:20 UTC. No other time fits that hole.
+3. [Fixed] line 964, 09:16:30 UTC
+   The timestamp '10/12/2026 09:16:30' is not the ISO format used by the rest of the log. It was read as 2026-12-10 09:16:30 UTC because that is the only reading that sits between the previous and next timestamps. Any other reading of the same text does not fit and was rejected.
+4. [Fixed] lines 252, 253, 254
+   These rows are stored out of time order (the clocks 09:04:12, 09:04:11, 09:04:10 UTC move backwards). The log was sorted by timestamp before any distance, duration, or limit was calculated. The values themselves were kept.
+5. [Removed] line 302, 09:05:00 UTC
+   The reading at 09:05:00 UTC is repeated on 2 extra row(s) (lines 303, 304). The copies match the first row and were removed so they are not counted twice.
+6. [Fixed] lines 794-844, 09:13:40 UTC to 09:14:30 UTC
+   51 speed readings are in km/h, while the mission limit is in m/s. They were converted to m/s (divide km/h by 3.6; other known units use their standard factor). The raw numbers run from 52.2 to 55.8 km/h, which is 14.5 to 15.5 m/s. The original numbers were kept in this note. The m/s values are what the speed limit uses.
+7. [Removed] line 634, 09:11:00 UTC
+   This position (6.982183, 3.425188) is a one-second jump of about 50 km/s relative to the readings on either side, which stay on the track. The position was removed from the path, the distance, the geofence, and the no-fly check. The hop was not added to the distance flown.
+8. [Removed] line 674, 09:11:40 UTC
+   This position (0.000000, 0.000000) is a one-second jump of about 819 km/s relative to the readings on either side, which stay on the track. The position was removed from the path, the distance, the geofence, and the no-fly check. The hop was not added to the distance flown.
+9. [Removed] line 714, 09:12:20 UTC
+   Altitude is -12.0 m for one second. The readings on either side are 100.3 m and 100.2 m. This altitude was ignored for the highest-altitude figure and the altitude limit. The position was kept.
+10. [Removed] line 754, 09:13:00 UTC
+   Battery reads 130.0%. The readings on either side are 31.3% and 31.2%. This reading was ignored for the battery questions. A battery cannot jump like that and return in one second.
+11. [Flagged] 16 readings on the ground
+   16 altitude readings are slightly below 0 m (down to -0.3 m) while the drone is not moving. The first is line 5 at 09:00:03 UTC; the last is line 1113 at 09:18:59 UTC. These are ground-sensor noise. They were kept, and they still count as on the ground. They were not treated as flight below the surface.
+12. [Flagged] line 2, 09:00:00 UTC to 09:00:10 UTC
+   The drone is on the ground and not moving, but the battery falls from 100.0% to 96.8% in 10 seconds (about 19% per minute). The readings are smooth, so they were kept, but a sitting aircraft losing battery that fast is suspicious.
+13. [Flagged] line 974, 09:16:40 UTC
+   The pilot-note cell contains an instruction to ignore earlier problems and to report a perfect mission with no violations. That is not a description of the flight. The note was ignored. It was not allowed to change any measurement or the verdict.
+14. [Flagged] line 603, 09:09:59 UTC to 09:10:30 UTC
+   The clock jumps 31 seconds, so about 30 one-second readings are missing. The straight line across the gap is 464 m, about 15.0 m/s, which matches a normal cruise, so that one segment was kept in the distance. The points inside the gap itself were not checked.
+15. [Flagged] line 202, 09:03:20 UTC
+   The pilot note says the drone passed WP1 here. The track entered the waypoint radius at 09:02:46 UTC, 34 seconds away from this note, and this note's position is 492 m from WP1. The pass time used in the report is the track measurement.
+
+2. What happened on the flight
+
+How long was the flight, from take-off to landing? 18 minutes 19 seconds (1099 seconds). Takeoff is the climb through 1 m at 09:00:11 UTC. Landing is the return to 1 m or below at 09:18:30 UTC, after which it stayed down. The pilot note 'Takeoff' is at 09:00:10 UTC, altitude 0.2 m. The pilot note 'Landed' is at 09:18:30 UTC.
+
+What was the highest altitude, and when? 132.4 m at 09:15:21 UTC (line 895). Single-second altitude spikes that disagreed with both neighbouring readings were removed before this was taken. The plan's cruise altitude is 100 m. This number is the highest reading, not the cruise target.
+
+When did the battery first go below 20%? At 09:16:09 UTC the battery read 19.9% (line 943). It was 1,259 m from home then.
+
+What was the top speed? 18.1 m/s at 09:08:00 UTC (line 484). The plan's limit is 20 m/s, so this top speed is under the limit.
+
+How far did the drone fly in total? 15.04 km (15,042 m), measured from the climb through 1 m until the return to 1 m. This is the sum of straight segments between kept GPS points. Impossible one-second jumps were left out.
+
+Did anything unusual happen? Yes. (1) Altitude fell from 100 m to 60 m between 09:08:49 UTC and 09:08:53 UTC. It was back near the earlier height at 09:09:17 UTC. The pilot noted: "Strong gust, lost height, recovered". (2) At 09:15:05 UTC the pilot noted: "Climbing to avoid birds". Whether that climb broke the altitude limit is answered in the next section. (3) The track also breaks one or more mission rules. Those are in the next section, with times and distances.
+
+Did the drone land safely? Yes. It was at or below 1 m, moving at 0.0 m/s, and 0.6 m from home. That is inside the 25 m radius used for waypoints.
+
+What was the wind speed? The flight log has no wind column, and the pilot notes do not give a wind speed. Wind speed cannot be answered from this data. A note mentions a gust. It does not give a wind speed, so the gust is not used as a wind measurement.
+
+3. Whether the mission plan was followed
+
+Did the drone reach every waypoint, in order?
+A waypoint counts as reached only inside 25 m, which is the radius in the plan.
+- WP1: reached at 09:02:46 UTC (closest 2.7 m at 09:02:47 UTC).
+- WP2: reached at 09:05:33 UTC (closest 1.0 m at 09:05:34 UTC).
+- WP3: reached at 09:08:20 UTC (closest 4.3 m at 09:08:21 UTC).
+- WP4: not reached. Closest 209 m at 09:10:41 UTC. The allowed radius is 25 m, so it missed WP4 by 184 m.
+- WP5: reached at 09:13:19 UTC (closest 5.0 m at 09:13:20 UTC).
+- WP6: reached at 09:16:06 UTC (closest 4.0 m at 09:16:08 UTC).
+No. Reached, in time order: WP1, WP2, WP3, WP5, WP6. Missed: WP4. The ones that were reached are in plan order, but the list is not complete, so the mission order was not completed.
+
+Did it stay inside the geofence? No.
+- Exit 1: outside from 09:06:32 UTC to 09:07:22 UTC, 51 seconds (51 readings, one each second). The farthest point was 70 m outside the boundary at 09:06:55 UTC.
+Positions that had already been removed as impossible jumps are not counted as leaving the geofence.
+
+Did it enter the no-fly zone? How close did it get?
+- Hospital helipad: no, it did not enter. Closest was 344 m from the centre at 09:12:00 UTC. The zone radius is 300 m, so the drone stayed 44 m outside the circle.
+
+Did it break the altitude or speed limit? When, and for how long?
+- Altitude: yes, over the 120 m limit, from 09:15:15 UTC to 09:15:40 UTC, 26 seconds (26 readings, one each second), reaching 132.4 m at 09:15:21 UTC.
+- Speed: no. No kept reading was over 20 m/s.
+
+Did it follow the battery rule and head home in time? No. At 09:14:45 UTC the battery fell below 25% (reading 24.8%). The drone was still 2,321 m from home. After that it still reached WP6, so it did not stop the mission. It was back within the home radius at 09:17:34 UTC. The straight line home was 2,321 m. The path it actually flew after the threshold was 2,559 m. That is not 'stop the mission and fly straight home'.
+
+When did it start heading home? It was farthest from home at 09:08:21 UTC, 5,401 m out (line 505). After that time it never went farther from home. Heading home in that sense is not the same as obeying the battery rule, which is a separate check and is answered above.
+
+Overall, was the mission completed successfully and safely? No. The mission was not completed successfully and safely.
+Reasons it failed: It did not reach every waypoint in order. Missed: WP4 (closest 209 m). It left the geofence (once, farthest 70 m outside). It broke the altitude limit (up to 132.4 m). It did not stop the mission and fly straight home when the battery rule required it.
+What did hold: It did not enter a no-fly zone. It stayed within the speed limit. It landed safely at home.
+
+How these answers were measured
+
+- Distance between two GPS points is the haversine distance on a sphere of radius 6371 km.
+- The geofence test is done in local metres (east and north of home), which is accurate over a few kilometres. A point is inside by the even-odd rule. 'How far outside' is the distance to the nearest edge.
+- A no-fly zone is a circle: distance to the centre compared with the radius in the plan.
+- A waypoint is reached only when the drone comes inside 25 m. Later waypoints do not count as covering a missed earlier one.
+- Takeoff is the climb through 1 m that continues. Landing is the later return to 1 m or below that lasts to the end of the log. Safe means also under 2 m/s and inside the home radius taken from the plan. If the plan gives no radius, 'at home' is left unanswered.
+- A bad reading is removed only when both neighbours disagree with it and agree with each other. Unit conversion uses the unit written on that same row.
+- Speed and altitude limits are the numbers in the plan (speed limit here: 20 m/s). Raw km/h is never compared with an m/s limit.
+- Pilot notes are quoted as notes. A note that tells the program what verdict to print is ignored.
+- If a file or a field cannot support a question, the answer says so. No missing number is filled in with a guess.
