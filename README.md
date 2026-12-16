@@ -19,8 +19,6 @@ py -3 analyze.py "MW_flight_log_assignment.csv" "MW mission plan.json"
 
 If `py` is not available, use `python` instead of `py -3`.
 
-The quotes matter because the plan filename contains a space.
-
 That writes two files into `output`. The names come from the mission id in the plan, so a different mission does not overwrite an earlier report. For this plan they are:
 
 - `output/MW-M-2026-118_summary.txt` — the report, also printed in the terminal
@@ -46,7 +44,7 @@ The report has three parts, in the order the assignment asks for.
 
 If a question cannot be answered from the files, the summary says so. It does not fill the gap with a guess.
 
-## How the six steps work
+## How the steps work
 
 ```text
 flight.csv + mission.json
@@ -91,9 +89,7 @@ These are the judgment calls. They are the same for every file.
 
 ## The map
 
-The map file is a single HTML file and fits on one screen. It does not download map tiles. The grid is metres east and north of home, with a scale bar and a north arrow. The page title is the mission id, and the side lists are built from that plan and that flight.
-
-The drawing itself has no clock marks. The side list has one time line: takeoff to landing, from the log. No other times are shown.
+The map file is a single HTML file and fits on one screen. It does not download map tiles. The page title is the mission id, and the side lists are built from that plan and that flight.
 
 - Green area: geofence
 - Red circle: no-fly zone
@@ -104,9 +100,9 @@ The drawing itself has no clock marks. The side list has one time line: takeoff 
 - Open red dot: waypoint that was missed
 - Black square: home
 
-Two extra pairs of fake logs and plans are in `testing_data`: `test_flight_log_1.csv` with `test_mission_plan_1.json`, and `test_flight_log_2.csv` with `test_mission_plan_2.json`. They are not read unless you pass them on the command line.
+Two extra pairs of fake logs and plans are created for testing purposes.
 
-Impossible GPS jumps are left off the map so one bad point cannot zoom it out to the ocean.
+Impossible GPS jumps are left off the map so one bad point cannot change the path.
 
 ## Files
 
