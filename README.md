@@ -1,4 +1,4 @@
-# Drone mission analyzer
+# Drone Mission Analyzer
 
 A command-line program that reads one flight log and one mission plan, checks the data, and writes two things:
 
